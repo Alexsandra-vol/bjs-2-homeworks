@@ -1,36 +1,59 @@
-function Students(name, gender, age) {
-    this.имя = name;
-    this.пол = gender;
-    this.возраст = age;
-    this.отметки = [];
-}
+describe("Домашнее задание к занятию 4 «Объекты»", () => {
+  it("Сохранение базовых свойств", () => {
+    let student = new Student("Василиса", "женский", 19);
+    expect(student.name).toEqual("Василиса");
+    expect(student.gender).toEqual("женский");
+    expect(student.age).toEqual(19);
+    expect(student.marks).toEqual([]);
+  });
 
-Students.prototype.setSubject = function (subjectName) {
-    this.subject = subjectName;
-};
+  it("Установка предмета работает корректно", () => {
+    let student = new Student("Василиса", "женский", 19);
 
-Students.prototype.addMarks = function (...marksToAdd) {
-    if (!this.отметки) {
-        return;
-    }
+    student.setSubject("Algebra");
+    expect(student.subject).toEqual("Algebra");
 
-    this.отметки.push(...marksToAdd);
-};
+    student.setSubject("Geometry");
+    expect(student.subject).toEqual("Geometry");
+  });
 
-Students.prototype.getAverage = function () {
-    if (!this.отметки || this.отметки.length === 0) {
-        return 0;
-    }
+  it("Добавление группы оценок addMarks работает корректно", () => {
+    let student = new Student("Василиса", "женский", 19);
 
-    const total = this.отметки.reduce(function (sum, mark) {
-        return sum + mark;
-    }, 0);
+    expect(student.marks).toEqual([]);
 
-    return total / this.отметки.length;
-};
+    student.addMarks(5, 4, 5);
+    expect(student.marks).toEqual([5, 4, 5]);
+    student.addMarks(5);
+    expect(student.marks).toEqual([5]);
 
-Students.prototype.exclude = function (reason) {
-    delete this.subject;
-    delete this.отметки;
-    this.excluded = reason;
-};
+    student.addMarks(5, 4, 5);
+    expect(student.marks).toEqual([5, 4, 5, 5, 4, 5]);
+    student.addMarks(4, 4);
+    expect(student.marks).toEqual([5, 4, 4]);
+
+    student.addMarks(3, 3, 4, 5);
+    expect(student.marks).toEqual([5, 4, 4, 3, 3, 4, 5]);
+  });
+
+  it("Вычисление среднего работает корректно", () => {
+    let student = new Student("Василиса", "женский", 19);
+
+    expect(student.getAverage()).toEqual(0);
+
+    student.addMarks(5, 5, 5);
+    expect(student.getAverage()).toEqual(5);
+
+    student.marks = [3, 4, 5];
+    expect(student.getAverage()).toEqual(4);
+  });
+
+  it("Отчисление студента работает корректно", () => {
+    let student = new Student("Василиса", "женский", 19);
+
+    student.exclude('прогулы');
+    expect(student.excluded).toEqual('прогулы');
+
+    expect(student.subject).toBeUndefined();
+    expect(student.marks).toBeUndefined();
+  });
