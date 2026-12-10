@@ -57,3 +57,16 @@ describe("Домашнее задание к занятию 4 «Объекты»
     expect(student.subject).toBeUndefined();
     expect(student.marks).toBeUndefined();
   });
+
+  it("Невозможность добавлять оценки отчисленному студенту", () => {
+    let student = new Student("Василиса", "женский", 19);
+
+    student.exclude('прогулы');
+    expect(student.excluded).toEqual('прогулы');
+
+    student.addMarks(5, 5, 5);
+    expect(student.marks).toBeUndefined();
+    expect(student.getAverage()).toEqual(0);
+  });
+
+});
