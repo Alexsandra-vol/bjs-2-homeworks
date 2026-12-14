@@ -31,9 +31,11 @@ function cachingDecoratorNew(func) {
 }
 
 
-// Задача № 2
+
+ // Задача № 2
 function debounceDecoratorNew(func, delay) {
     let timeoutId = null;
+    let lastCallTime = 0;
     let lastArgs;
     let lastThis;
 
@@ -43,18 +45,25 @@ function debounceDecoratorNew(func, delay) {
         lastArgs = args;
         lastThis = this;
 
-        if (timeoutId === null) {
-            wrapper.count++;
-            func.apply(lastThis, lastArgs);
-        }
+        const currentTime = Date.now();
 
-        clearTimeout(timeoutId);
-
-        timeoutId = setTimeout(() => {
-            wrapper.count++;
-            func.apply(lastThis, lastArgs);
+        if (currentTime - lastCallTime >= delay) {
+            clearTimeout(timeoutId);
             timeoutId = null;
-        }, delay);
+
+            lastCallTime = currentTime;
+            wrapper.count++;
+            func.apply(lastThis, lastArgs);
+        } else {
+            clearTimeout(timeoutId);
+
+            timeoutId = setTimeout(() => {
+                lastCallTime = Date.now();
+                wrapper.count++;
+                func.apply(lastThis, lastArgs);
+                timeoutId = null;
+            }, delay);
+        }
     }
 
     wrapper.count = 0;
