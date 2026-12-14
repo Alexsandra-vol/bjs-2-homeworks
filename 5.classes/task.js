@@ -91,3 +91,50 @@ class Library {
         return this.books.splice(bookIndex, 1)[0];
     }
 }
+
+class Student {
+    constructor(name) {
+        this.name = name;
+        this.marks = {};
+    }
+
+    addMark(mark, subject) {
+        if (mark < 2 || mark > 5 || typeof mark !== "number") {
+            return;
+        }
+
+        if (!this.marks[subject]) {
+            this.marks[subject] = [];
+        }
+
+        this.marks[subject].push(mark);
+    }
+
+    getAverageBySubject(subject) {
+        if (!this.marks[subject] || this.marks[subject].length === 0) {
+            return 0;
+        }
+
+        const sum = this.marks[subject].reduce(
+            (total, mark) => total + mark,
+            0
+        );
+
+        return sum / this.marks[subject].length;
+    }
+
+    getAverage() {
+        const subjects = Object.keys(this.marks);
+
+        if (subjects.length === 0) {
+            return 0;
+        }
+
+        const sum = subjects.reduce(
+            (total, subject) => total + this.getAverageBySubject(subject),
+            0
+        );
+
+        return sum / subjects.length;
+    }
+}
