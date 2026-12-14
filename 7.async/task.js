@@ -19,8 +19,8 @@ class AlarmClock {
         }
 
         this.alarmCollection.push({
-            callback,
-            time,
+            callback: callback,
+            time: time,
             canCall: true
         });
     }
@@ -32,15 +32,15 @@ class AlarmClock {
     }
 
     getCurrentFormattedTime() {
-        const now = new Date();
-        const hours = String(now.getHours()).padStart(2, '0');
-        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const date = new Date();
+        const hours = String(date.getHours()).padStart(2, '0');
+        const minutes = String(date.getMinutes()).padStart(2, '0');
 
         return `${hours}:${minutes}`;
     }
 
     start() {
-        if (this.intervalId !== undefined && this.intervalId !== null) {
+        if (this.intervalId !== null) {
             return;
         }
 
