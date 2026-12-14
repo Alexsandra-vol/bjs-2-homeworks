@@ -12,23 +12,19 @@ describe("Домашнее задание к занятию 4 «Объекты»
 
     student.setSubject("Algebra");
     expect(student.subject).toEqual("Algebra");
-
+    
     student.setSubject("Geometry");
     expect(student.subject).toEqual("Geometry");
   });
 
   it("Добавление группы оценок addMarks работает корректно", () => {
     let student = new Student("Василиса", "женский", 19);
-
+    
     expect(student.marks).toEqual([]);
 
-    student.addMarks(5, 4, 5);
-    expect(student.marks).toEqual([5, 4, 5]);
     student.addMarks(5);
     expect(student.marks).toEqual([5]);
 
-    student.addMarks(5, 4, 5);
-    expect(student.marks).toEqual([5, 4, 5, 5, 4, 5]);
     student.addMarks(4, 4);
     expect(student.marks).toEqual([5, 4, 4]);
 
