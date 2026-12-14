@@ -8,11 +8,11 @@ function cachingDecoratorNew(func) {
         const objectInCache = cache.find((item) => item.hash === hash);
 
         if (objectInCache) {
-            console.log('Из кеша: ' + objectInCache.value);
-            return 'Из кеша: ' + objectInCache.value;
+            console.log("Из кеша: " + objectInCache.value);
+            return "Из кеша: " + objectInCache.value;
         }
 
-        const result = func(...args);
+        const result = func.apply(this, args);
 
         cache.push({
             hash: hash,
@@ -23,32 +23,37 @@ function cachingDecoratorNew(func) {
             cache.shift();
         }
 
-        console.log('Вычисляем: ' + result);
-        return 'Вычисляем: ' + result;
+        console.log("Вычисляем: " + result);
+        return "Вычисляем: " + result;
     }
 
     return wrapper;
 }
 
+
 // Задача № 2
 function debounceDecoratorNew(func, delay) {
-    let timeoutId;
-    let isFirstCall = true;
+    let timeoutId = null;
+    let lastArgs;
+    let lastThis;
 
     function wrapper(...args) {
         wrapper.allCount++;
 
-        if (isFirstCall) {
-            func.apply(this, args);
+        lastArgs = args;
+        lastThis = this;
+
+        if (timeoutId === null) {
             wrapper.count++;
-            isFirstCall = false;
+            func.apply(lastThis, lastArgs);
         }
 
         clearTimeout(timeoutId);
 
         timeoutId = setTimeout(() => {
-            func.apply(this, args);
             wrapper.count++;
+            func.apply(lastThis, lastArgs);
+            timeoutId = null;
         }, delay);
     }
 
@@ -57,3 +62,4 @@ function debounceDecoratorNew(func, delay) {
 
     return wrapper;
 }
+
